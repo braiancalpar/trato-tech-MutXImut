@@ -1,6 +1,7 @@
 import Header from "components/Header";
 import { useSelector } from "react-redux";
 import styles from "./Anuncie.module.scss";
+import Button from "components/Button";
 
 export default function Anuncie() {
   const categorias = useSelector((state) =>
@@ -30,7 +31,7 @@ export default function Anuncie() {
           ))}
         </select>
         <input type="number" placeholder="Preço do produto" />
-        <button type="submit">Cadastrar produto</button>
+        <Button type="submit">Cadastrar produto</Button>
       </form>
     </div>
   );
