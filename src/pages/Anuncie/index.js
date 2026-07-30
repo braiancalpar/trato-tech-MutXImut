@@ -1,10 +1,12 @@
 import Header from "components/Header";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import styles from "./Anuncie.module.scss";
 import Button from "components/Button";
 import { useForm } from "react-hook-form";
+import { cadastrarItem } from "store/reducers/itens";
 
 export default function Anuncie() {
+  const dispatch = useDispatch()
   const categorias = useSelector((state) =>
     state.categorias.map(({ nome, id }) => ({ nome, id })),
   );
@@ -14,8 +16,8 @@ export default function Anuncie() {
     },
   });
 
-  function cadastrar(parametro) {
-    console.log("parametro:", parametro);
+  function cadastrar(data) {
+    dispatch(cadastrarItem(data))
   }
   return (
     <div className={styles.container}>
