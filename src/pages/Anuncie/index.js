@@ -4,20 +4,22 @@ import styles from "./Anuncie.module.scss";
 import Button from "components/Button";
 import { useForm } from "react-hook-form";
 import { cadastrarItem } from "store/reducers/itens";
+import { useParams } from "react-router-dom";
 
 export default function Anuncie() {
-  const dispatch = useDispatch()
+  const dispatch = useDispatch();
+  const { nomeCategoria = "" } = useParams();
   const categorias = useSelector((state) =>
     state.categorias.map(({ nome, id }) => ({ nome, id })),
   );
   const { register, handleSubmit } = useForm({
     defaultValues: {
-      categoria: "",
+      categoria: nomeCategoria,
     },
   });
 
   function cadastrar(data) {
-    dispatch(cadastrarItem(data))
+    dispatch(cadastrarItem(data));
   }
   return (
     <div className={styles.container}>
@@ -27,7 +29,7 @@ export default function Anuncie() {
       />
       <form className={styles.formulario} onSubmit={handleSubmit(cadastrar)}>
         <input
-          {...register("nome", { required: true })}
+          {...register("titulo", { required: true })}
           placeholder="Nome do produto"
           alt="nome do produto"
         />
@@ -37,11 +39,14 @@ export default function Anuncie() {
           alt="descrição do produto"
         />
         <input
-          {...register("imagem", { required: true })}
+          {...register("foto", { required: true })}
           placeholder="URL da imagem do produto"
           alt="URL da imagem do produto"
         />
-        <select {...register("categoria", { required: true })}>
+        <select
+          {...register("categoria", { required: true })}
+          disabled={nomeCategoria}
+        >
           <option value="" disabled>
             Selecione a categoria
           </option>
@@ -52,7 +57,7 @@ export default function Anuncie() {
           ))}
         </select>
         <input
-          {...register("preco", { required: true })}
+          {...register("preco", { required: true, valueAsNumber: true })}
           type="number"
           placeholder="Preço do produto"
         />
