@@ -8,7 +8,11 @@ export default function Anuncie() {
   const categorias = useSelector((state) =>
     state.categorias.map(({ nome, id }) => ({ nome, id })),
   );
-  const { register, handleSubmit } = useForm();
+  const { register, handleSubmit } = useForm({
+    defaultValues: {
+      categoria: "",
+    },
+  });
 
   function cadastrar(parametro) {
     console.log("parametro:", parametro);
@@ -21,21 +25,21 @@ export default function Anuncie() {
       />
       <form className={styles.formulario} onSubmit={handleSubmit(cadastrar)}>
         <input
-          {...register("nome")}
+          {...register("nome", { required: true })}
           placeholder="Nome do produto"
           alt="nome do produto"
         />
         <input
-          {...register("descricao")}
+          {...register("descricao", { required: true })}
           placeholder="Descrição do produto"
           alt="descrição do produto"
         />
         <input
-          {...register("imagem")}
+          {...register("imagem", { required: true })}
           placeholder="URL da imagem do produto"
           alt="URL da imagem do produto"
         />
-        <select {...register("categoria")}>
+        <select {...register("categoria", { required: true })}>
           <option value="" disabled>
             Selecione a categoria
           </option>
@@ -46,7 +50,7 @@ export default function Anuncie() {
           ))}
         </select>
         <input
-          {...register("preco")}
+          {...register("preco", { required: true })}
           type="number"
           placeholder="Preço do produto"
         />
