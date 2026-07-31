@@ -6,13 +6,14 @@ import {
   AiFillPlusCircle,
   AiOutlineCheck,
   AiFillEdit,
+  AiFillCloseCircle,
 } from "react-icons/ai";
 import { FaCartPlus } from "react-icons/fa";
-import { mudarFavorito, mudarItem } from "store/reducers/itens";
+import { deletarItem, mudarFavorito, mudarItem } from "store/reducers/itens";
 import { useDispatch, useSelector } from "react-redux";
 import { mudarCarrinho, mudarQuantidade } from "store/reducers/carrinho";
 import classNames from "classnames";
-import { useState } from "react";
+import { memo, useState } from "react";
 import Input from "components/Input";
 
 const iconeProps = {
@@ -25,7 +26,7 @@ const quantidadeProps = {
   color: "#1875E8",
 };
 
-export default function Item(props) {
+function Item(props) {
   const { titulo, foto, preco, descricao, favorito, id, carrinho, quantidade } =
     props;
   const [modoDeEdicao, setModoDeEdicao] = useState(false);
@@ -51,7 +52,12 @@ export default function Item(props) {
           className={styles["item-acao"]}
           onClick={() => {
             setModoDeEdicao(false);
-            dispatch(mudarItem({ id, item: { titulo: novoTitulo } }));
+            dispatch(
+              mudarItem({
+                id,
+                item: { titulo: novoTitulo },
+              }),
+            );
           }}
         />
       ) : (
@@ -70,6 +76,11 @@ export default function Item(props) {
         [styles.itemNoCarrinho]: carrinho,
       })}
     >
+      <AiFillCloseCircle
+        {...iconeProps}
+        className={`${styles["item-acao"]} ${styles["item-deletar"]}`}
+        onClick={() => dispatch(deletarItem(id))}
+      />
       <div className={styles["item-imagem"]}>
         <img src={foto} alt={titulo} />
       </div>
@@ -138,3 +149,5 @@ export default function Item(props) {
     </div>
   );
 }
+
+export default memo(Item);
