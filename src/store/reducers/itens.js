@@ -297,7 +297,8 @@ const itensSlice = createSlice({
       Object.assign(state[index], payload.item);
     },
     deletarItem: (state, { payload }) => {
-      state.push({ ...payload, id: uuid() });
+      const index = state.findIndex(item => item.id === payload);
+      state.splice(index, 1)
     },
   },
 });

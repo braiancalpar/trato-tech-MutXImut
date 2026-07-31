@@ -13,7 +13,7 @@ import { deletarItem, mudarFavorito, mudarItem } from "store/reducers/itens";
 import { useDispatch, useSelector } from "react-redux";
 import { mudarCarrinho, mudarQuantidade } from "store/reducers/carrinho";
 import classNames from "classnames";
-import { useState } from "react";
+import { memo, useState } from "react";
 import Input from "components/Input";
 
 const iconeProps = {
@@ -26,7 +26,7 @@ const quantidadeProps = {
   color: "#1875E8",
 };
 
-export default function Item(props) {
+function Item(props) {
   const { titulo, foto, preco, descricao, favorito, id, carrinho, quantidade } =
     props;
   const [modoDeEdicao, setModoDeEdicao] = useState(false);
@@ -52,7 +52,12 @@ export default function Item(props) {
           className={styles["item-acao"]}
           onClick={() => {
             setModoDeEdicao(false);
-            dispatch(mudarItem({ id, item: { titulo: novoTitulo } }));
+            dispatch(
+              mudarItem({
+                id,
+                item: { titulo: novoTitulo },
+              }),
+            );
           }}
         />
       ) : (
@@ -144,3 +149,5 @@ export default function Item(props) {
     </div>
   );
 }
+
+export default memo(Item);
