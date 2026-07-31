@@ -293,8 +293,9 @@ const itensSlice = createSlice({
       state.push({ ...payload, id: uuid() });
     },
     mudarItem: (state, { payload }) => {
-      return state && payload
-    }
+      const index = state.findIndex((item) => item.id === payload.id);
+      Object.assign(state[index], payload.item);
+    },
   },
 });
 
