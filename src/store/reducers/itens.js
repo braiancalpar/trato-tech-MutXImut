@@ -292,9 +292,12 @@ const itensSlice = createSlice({
     cadastrarItem: (state, { payload }) => {
       state.push({ ...payload, id: uuid() });
     },
+    mudarItem: (state, { payload }) => {
+      return state && payload
+    }
   },
 });
 
-export const { mudarFavorito, cadastrarItem } = itensSlice.actions;
+export const { mudarFavorito, cadastrarItem, mudarItem } = itensSlice.actions;
 
 export default itensSlice.reducer;
